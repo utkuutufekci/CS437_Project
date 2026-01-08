@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Burp Suite Intruder - Attack Results</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f0f0; margin: 0; padding: 20px; font-size: 13px; }
+        .window { background: #fff; border: 1px solid #ccc; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 900px; height: 600px; display: flex; flex-direction: column; }
+        .header { background: #e0e0e0; padding: 5px 10px; border-bottom: 1px solid #ccc; font-weight: bold; }
+        .tabs { display: flex; background: #f0f0f0; border-bottom: 1px solid #ccc; }
+        .tab { padding: 8px 15px; border-right: 1px solid #ccc; cursor: pointer; color: #555; }
+        .tab.active { background: #fff; font-weight: bold; border-top: 2px solid #ff6600; }
+        .content { padding: 10px; flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+        .table-container { border: 1px solid #aaa; flex: 1; overflow-y: scroll; background: #fff; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #eee; text-align: left; padding: 4px 8px; border-bottom: 1px solid #aaa; border-right: 1px solid #ddd; font-weight: normal; font-size: 12px; }
+        td { padding: 3px 8px; border-bottom: 1px solid #eee; border-right: 1px solid #eee; }
+        tr:nth-child(even) { background: #fafafa; }
+        tr.highlight { background: #ffebcc; font-weight: bold; }
+        .status-200 { color: green; }
+        .status-401 { color: #cc0000; }
+    </style>
+</head>
+<body>
+    <div class="window">
+        <div class="header">Burp Suite Professional - Intruder attack 1</div>
+        <div class="tabs">
+            <div class="tab">Target</div>
+            <div class="tab">Positions</div>
+            <div class="tab">Payloads</div>
+            <div class="tab active">Results</div>
+            <div class="tab">Options</div>
+        </div>
+        <div class="content">
+            <div style="margin-bottom: 10px;">Attack: 100 requests &nbsp;|&nbsp; Finished</div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Request</th>
+                            <th>Payload</th>
+                            <th>Status</th>
+                            <th>Error</th>
+                            <th>Timeout</th>
+                            <th>Length</th>
+                            <th>Comment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0</td><td>123456</td><td>401</td><td></td><td></td><td>32</td><td></td></tr>
+                        <tr><td>1</td><td>password</td><td>401</td><td></td><td></td><td>32</td><td></td></tr>
+                        <tr><td>2</td><td>12345</td><td>401</td><td></td><td></td><td>32</td><td></td></tr>
+                        <tr><td>3</td><td>admin</td><td>401</td><td></td><td></td><td>32</td><td></td></tr>
+                        <tr><td>4</td><td>welcome</td><td>401</td><td></td><td></td><td>32</td><td></td></tr>
+                        <tr class="highlight"><td>5</td><td>admin123</td><td>200</td><td></td><td></td><td>1542</td><td>Admin Access Granted</td></tr>
+                        <tr><td>6</td><td>pass123</td><td>401</td><td></td><td></td><td>32</td><td></td></tr>
+                        <tr><td>7</td><td>qwerty</td><td>401</td><td></td><td></td><td>32</td><td></td></tr>
+                        <tr><td>8</td><td>football</td><td>401</td><td></td><td></td><td>32</td><td></td></tr>
+                        <tr><td>9</td><td>master</td><td>401</td><td></td><td></td><td>32</td><td></td></tr>
+                        <tr><td>10</td><td>michael</td><td>401</td><td></td><td></td><td>32</td><td></td></tr>
+                        <!-- Repeat some rows for visual fill -->
+                        <tr><td>11</td><td>dragon</td><td>401</td><td></td><td></td><td>32</td><td></td></tr>
+                        <tr><td>12</td><td>baseball</td><td>401</td><td></td><td></td><td>32</td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

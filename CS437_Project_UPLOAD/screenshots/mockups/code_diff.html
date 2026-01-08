@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Code Comparison: Vulnerable vs Patched</title>
+    <style>
+        body {
+            font-family: Consolas, 'Courier New', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: nowrap;
+            width: 100%;
+            max-width: 100%;
+            height: 90%;
+            gap: 20px;
+            box-sizing: border-box;
+        }
+
+        .panel {
+            flex: 1;
+            border: 1px solid #444;
+            background: #252526;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #333;
+            padding: 8px 15px;
+            font-weight: bold;
+            border-bottom: 1px solid #444;
+            color: #ccc;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .code {
+            padding: 10px;
+            overflow-y: auto;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .line {
+            white-space: pre;
+        }
+
+        .keyword {
+            color: #569cd6;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .variable {
+            color: #9cdcfe;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .func {
+            color: #dcdcaa;
+        }
+
+        .vuln {
+            background: rgba(255, 0, 0, 0.2);
+            width: 100%;
+            display: inline-block;
+        }
+
+        .safe {
+            background: rgba(0, 255, 0, 0.1);
+            width: 100%;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- VULNERABLE -->
+        <div class="panel">
+            <div class="header">backend-vulnerable/rroutes.js (Vulnerable)</div>
+            <div class="code">
+                <div class="line"><span class="keyword">const</span> query = <span class="string">`SELECT * FROM users
+                        WHERE username = '<span class="variable">${username}</span>' AND password = '<span
+                            class="variable">${password}</span>'`</span>;</div>
+                <div class="line"> </div>
+                <div class="line"><span class="comment">// INTENTIONAL VULNERABILITY: String Concatenation</span></div>
+                <div class="line"><span class="variable">console</span>.<span class="func">log</span>(<span
+                        class="string">`[SQLi Endpoint] Executing Query: <span
+                            class="variable">${query}</span>`</span>);</div>
+                <div class="line"> </div>
+                <div class="line"><span class="variable">db</span>.<span class="func">get</span>(<span
+                        class="variable">query</span>, (<span class="variable">err</span>, <span
+                        class="variable">row</span>) => {</div>
+                <div class="line"> <span class="keyword">if</span> (<span class="variable">err</span>) {</div>
+                <div class="line"> <span class="comment">// Returning SQL error helps the attacker</span></div>
+                <div class="line"> <span class="keyword">return</span> <span class="variable">res</span>.<span
+                        class="func">status</span>(500).<span class="func">json</span>({ <span
+                        class="variable">error</span>: <span class="string">"Database Error"</span>, <span
+                        class="variable">details</span>: <span class="variable">err</span>.<span
+                        class="variable">message</span> });</div>
+                <div class="line"> }</div>
+                <div class="line"> <span class="keyword">if</span> (<span class="variable">row</span>) {</div>
+                <div class="line"> <span class="variable">res</span>.<span class="func">json</span>({ <span
+                        class="variable">success</span>: <span class="keyword">true</span>, <span
+                        class="variable">message</span>: <span class="string">`Welcome <span
+                            class="variable">${row.username}</span>`</span> });</div>
+                <div class="line"> }</div>
+                <div class="line">});</div>
+            </div>
+        </div>
+
+        <!-- PATCHED -->
+        <div class="panel">
+            <div class="header">backend-patched/routes.js (Secure)</div>
+            <div class="code">
+                <div class="line"><span class="comment">// SECURE: Use ? placeholders</span></div>
+                <div class="line"><span class="keyword">const</span> query = <span class="string">`SELECT * FROM users
+                        WHERE username = ? AND password = ?`</span>;</div>
+                <div class="line"> </div>
+                <div class="line"><span class="variable">db</span>.<span class="func">get</span>(<span
+                        class="variable">query</span>, [<span class="variable">username</span>, <span
+                        class="variable">password</span>], (<span class="variable">err</span>, <span
+                        class="variable">row</span>) => {</div>
+                <div class="line"> <span class="keyword">if</span> (<span class="variable">err</span>) <span
+                        class="keyword">return</span> <span class="variable">res</span>.<span
+                        class="func">status</span>(500).<span class="func">json</span>({ <span
+                        class="variable">error</span>: <span class="string">"Database Error"</span> });</div>
+                <div class="line"> </div>
+                <div class="line"> <span class="keyword">if</span> (<span class="variable">row</span>) {</div>
+                <div class="line"> <span class="variable">res</span>.<span class="func">json</span>({ <span
+                        class="variable">success</span>: <span class="keyword">true</span>, <span
+                        class="variable">message</span>: <span class="string">`Welcome <span
+                            class="variable">${row.username}</span>`</span>, <span class="variable">role</span>: <span
+                        class="variable">row</span>.<span class="variable">role</span> });</div>
+                <div class="line"> } <span class="keyword">else</span> {</div>
+                <div class="line"> <span class="variable">res</span>.<span class="func">status</span>(401).<span
+                        class="func">json</span>({ <span class="variable">success</span>: <span
+                        class="keyword">false</span>, <span class="variable">error</span>: <span class="string">"Invalid
+                        credentials"</span> });</div>
+                <div class="line"> }</div>
+                <div class="line">});</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

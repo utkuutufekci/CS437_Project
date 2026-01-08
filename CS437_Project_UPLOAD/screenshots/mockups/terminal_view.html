@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Docker Compose Logs</title>
+    <style>
+        body {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background: #1e1e1e;
+            color: #cccccc;
+            margin: 0;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        .window {
+            background: #000;
+            border: 1px solid #333;
+            padding: 5px;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 900px;
+            height: 500px;
+            overflow-y: hidden;
+        }
+
+        .header {
+            background: #333;
+            height: 25px;
+            border-radius: 3px 3px 0 0;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            margin: -5px -5px 5px -5px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        .red {
+            background: #ff5f56;
+        }
+
+        .yellow {
+            background: #ffbd2e;
+        }
+
+        .green {
+            background: #27c93f;
+        }
+
+        .content {
+            padding: 10px;
+            line-height: 1.4;
+        }
+
+        .blue {
+            color: #4b8af7;
+        }
+
+        .green-text {
+            color: #27c93f;
+        }
+
+        .yellow-text {
+            color: #ffbd2e;
+        }
+
+        .cyan {
+            color: #00bcd4;
+        }
+
+        .prefix-vuln {
+            color: #ffbd2e;
+        }
+
+        .prefix-patch {
+            color: #4caf50;
+        }
+
+        .prefix-client {
+            color: #2196f3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="window">
+        <div class="header">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+        </div>
+        <div class="content">
+            <div><span class="green-text">✔</span> Network cs437_project-main_default <span class="blue">Created</span>
+            </div>
+            <div><span class="green-text">✔</span> Container cs437_project-main-backend-vulnerable <span
+                    class="blue">Started</span></div>
+            <div><span class="green-text">✔</span> Container cs437_project-main-backend-patched <span
+                    class="blue">Started</span></div>
+            <div><span class="green-text">✔</span> Container cs437_project-main-client <span class="blue">Started</span>
+            </div>
+            <br>
+            <div><span class="prefix-vuln">backend-vulnerable-1 |</span> Seeding Database...</div>
+            <div><span class="prefix-vuln">backend-vulnerable-1 |</span> Vulnerable Backend running on
+                http://localhost:3000</div>
+            <div><span class="prefix-vuln">backend-vulnerable-1 |</span> - Admin Login: /api/admin/login</div>
+            <div><span class="prefix-vuln">backend-vulnerable-1 |</span> - User Login: /api/user/login</div>
+            <div><span class="prefix-patch">backend-patched-1 |</span> Secure Backend running on http://localhost:3001
+            </div>
+            <div><span class="prefix-client">client-1 |</span> </div>
+            <div><span class="prefix-client">client-1 |</span> VITE v6.0.5 ready in 432 ms</div>
+            <div><span class="prefix-client">client-1 |</span> </div>
+            <div><span class="prefix-client">client-1 |</span> ➜ Local: http://localhost:5173/</div>
+            <div><span class="prefix-client">client-1 |</span> ➜ Network: use --host to expose</div>
+            <div><span class="prefix-client">client-1 |</span> </div>
+        </div>
+    </div>
+</body>
+
+</html>

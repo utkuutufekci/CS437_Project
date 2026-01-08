@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Database Records</title>
+    <style>
+        body {
+            font-family: Consolas, 'Courier New', monospace;
+            background: #000;
+            color: #0f0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .terminal {
+            background: #0c0c0c;
+            border: 1px solid #333;
+            padding: 15px;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.1);
+            width: 800px;
+            margin: 20px auto;
+        }
+
+        .prompt {
+            color: #f0f;
+        }
+
+        .cmd {
+            color: #fff;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+            color: #ccc;
+        }
+
+        th,
+        td {
+            border: 1px solid #444;
+            padding: 5px 10px;
+            text-align: left;
+        }
+
+        th {
+            color: #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        .count {
+            margin-top: 10px;
+            color: #ff0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="terminal">
+        <div><span class="prompt">sqlite></span> <span class="cmd">SELECT count(*) FROM users;</span></div>
+        <div class="count">105</div>
+        <br>
+        <div><span class="prompt">sqlite></span> <span class="cmd">SELECT * FROM users LIMIT 10;</span></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>username</th>
+                    <th>role</th>
+                    <th>created_at</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>admin</td>
+                    <td>admin</td>
+                    <td>2025-12-29 10:00:00</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>operator</td>
+                    <td>operator</td>
+                    <td>2025-12-29 10:05:22</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>guest</td>
+                    <td>viewer</td>
+                    <td>2025-12-29 10:10:15</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>robert.smith421</td>
+                    <td>operator</td>
+                    <td>2025-12-29 11:20:30</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>sarah.jones88</td>
+                    <td>operator</td>
+                    <td>2025-12-29 11:22:11</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>michael.brown12</td>
+                    <td>viewer</td>
+                    <td>2025-12-29 11:25:45</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>jessica.davis99</td>
+                    <td>operator</td>
+                    <td>2025-12-29 11:30:00</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>david.wilson55</td>
+                    <td>operator</td>
+                    <td>2025-12-29 11:35:12</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>emily.taylor33</td>
+                    <td>viewer</td>
+                    <td>2025-12-29 11:40:50</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>james.anderson77</td>
+                    <td>operator</td>
+                    <td>2025-12-29 11:45:18</td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+        <div><span class="prompt">sqlite></span> <span class="cmd">_</span></div>
+    </div>
+</body>
+
+</html>

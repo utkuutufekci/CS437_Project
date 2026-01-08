@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  backend-vulnerable:
+    build: ./backend-vulnerable
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend-vulnerable/vulnerable.db:/app/vulnerable.db
+    restart: always
+
+  backend-patched:
+    build: ./backend-patched
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend-vulnerable/vulnerable.db:/backend-vulnerable/vulnerable.db
+    restart: always
+
+  client:
+    build: ./client
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend-vulnerable
+      - backend-patched
+    restart: always
